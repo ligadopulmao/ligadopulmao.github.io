@@ -45,58 +45,50 @@
                 <p id="video_descricao"></p>
             </div>
 
-            <aside class="assista_tambem" aria-labelledby="assista_tambem_titulo">
-                <h2 id="assista_tambem_titulo">Assista também</h2>
-                <div class="sugestoes" id="video_sugestoes"></div>
-                <a href="index.html#videos" class="ver_todos_link">Ver todos os vídeos</a>
+            <aside class="video_lateral" id="video_lateral">
+                <div class="cronometro" id="cronometro" hidden>
+                    <h2>Cronômetro</h2>
+                    <p class="cronometro_tempo" id="cronometro_tempo">00:00</p>
+                    <div class="cronometro_botoes">
+                        <button type="button" class="botao" id="cronometro_iniciar">Iniciar</button>
+                        <button type="button" class="cronometro_reiniciar" id="cronometro_reiniciar">Reiniciar</button>
+                    </div>
+                    <p class="cronometro_aviso" id="cronometro_aviso" role="status"></p>
+                </div>
+
+                <div class="proximo" id="proximo" hidden>
+                    <h2>A seguir</h2>
+                    <div id="proximo_preview"></div>
+                    <a href="#" class="botao" id="proximo_botao"></a>
+                </div>
             </aside>
         </div>
     </main>
 
-    <footer class="footer">
-        <div class="footer-container">
+    <footer>
+        <div class="footer_conteudo">
+            <a href="index.html#hero" class="footer_logo">
+                <img src="midias/Logo.svg" alt="" class="footer_logo_imagem">
+                <span>Liga do Pulmão<br>da Fisioterapia</span>
+            </a>
 
-        <!-- Identidade do projeto -->
-            <div class="footer-brand">
-                <h2>Liga do Pulmão<span><br>da Fisioterapia</span></h2>
-
-                <p>
-                Informação, educação e saúde respiratória
-                ao alcance de todos.
-                </p>
+            <div class="footer_bloco">
+                <h2>Redes sociais</h2>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
             </div>
 
-        <!-- Navegação -->
-            <div class="footer-links">
-                <h3>Navegação</h3>
-                <a href="#inicio">Início</a>
-                <a href="#sobre">Sobre nós</a>
-                <a href="#conteudos">Conteúdos</a>
+            <div class="footer_bloco">
+                <h2>Endereço</h2>
+                <address>
+                    Rua Exemplo, 000<br>
+                    Bairro<br>
+                    Fortaleza - CE
+                </address>
             </div>
-
-        <!-- Conteúdos -->
-            <div class="footer-links">
-                <h3>Explore</h3>
-                <a href="#conteudos">Vídeos</a>
-                <a href="#conteudos">Documentos</a>
-                <a href="#conteudos">Quizzes</a>
-            </div>
-
-        <!-- Redes sociais -->
-            <div class="footer-social">
-                <h3>Redes sociais</h3>
-                <a href="#" target="_blank">Instagram</a>
-                <a href="#" target="_blank">YouTube</a>
-            </div>
-
         </div>
-
-    <!-- Rodapé inferior -->
-        <div class="footer-bottom">
-            <p>© 2026 Liga do Pulmão da Fisioterapia. Todos os direitos reservados.</p>
-            <p>Educação e cuidado com a saúde respiratória.</p>
-        </div>
-
     </footer>
     
     <!-- videos.js precisa vir ANTES do script.js -->

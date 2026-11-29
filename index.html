@@ -38,8 +38,8 @@
         <div class="primeira_tela">
             <section class="secao" id="hero">
                 <div class="hero_texto">
-                    <h1>Respire fundo,<br>viva melhor.</h1>
-                    <p>Assista aos vídeos de exercícios e conteúdos educativos da Liga do Pulmão onde e quando quiser. Cuide da sua respiração no conforto de casa.</p>
+                    <h1>Bem-vindos à<br>Liga do Pulmão.</h1>
+                    <p>Projeto de pesquisa e extensão da UFC em reabilitação e saúde pulmonar. Assista a vídeos de exercícios e conteúdos educativos no conforto de casa.</p>
                     <a href="#videos" class="botao">Conheça os vídeos</a>
                 </div>
 
@@ -51,10 +51,18 @@
         <section class="secao" id="videos">
             <h2>Vídeos</h2>
 
+            <div class="aviso" role="note">
+                <div class="aviso_texto">
+                    <strong>Importante</strong>
+                    <p>Os vídeos deste site não substituem a orientação de um fisioterapeuta ou médico. Se sentir qualquer mal-estar, pare o exercício e procure um médico.</p>
+                </div>
+            </div>
+
             <div class="videos_filtros" role="group" aria-label="Categorias de vídeos">
                 <button class="videos_filtro" data-categoria="todos" aria-pressed="true">Todos os vídeos</button>
+                <button class="videos_filtro" data-categoria="aquecimento" aria-pressed="false">Aquecimento</button>
                 <button class="videos_filtro" data-categoria="exercicios" aria-pressed="false">Exercícios</button>
-                <button class="videos_filtro" data-categoria="educacao" aria-pressed="false">Educacionais</button>
+                <button class="videos_filtro" data-categoria="educacao" aria-pressed="false">Educação</button>
             </div>
 
             <div class="videos_lista" id="videos_lista" aria-live="polite"></div>
@@ -88,50 +96,30 @@
         
     </main>
 
-    <footer class="footer">
-        <div class="footer-container">
+    <footer>
+        <div class="footer_conteudo">
+            <a href="#hero" class="footer_logo">
+                <img src="midias/Logo.svg" alt="" class="footer_logo_imagem">
+                <span>Liga do Pulmão<br>da Fisioterapia</span>
+            </a>
 
-        <!-- Identidade do projeto -->
-            <div class="footer-brand">
-                <h2>Liga do Pulmão<span><br>da Fisioterapia</span></h2>
-
-                <p>
-                Informação, educação e saúde respiratória
-                ao alcance de todos.
-                </p>
+            <div class="footer_bloco">
+                <h2>Redes sociais</h2>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
             </div>
 
-        <!-- Navegação -->
-            <div class="footer-links">
-                <h3>Navegação</h3>
-                <a href="#inicio">Início</a>
-                <a href="#sobre">Sobre nós</a>
-                <a href="#conteudos">Conteúdos</a>
+            <div class="footer_bloco">
+                <h2>Endereço</h2>
+                <address>
+                    Rua Exemplo, 000<br>
+                    Bairro<br>
+                    Fortaleza - CE
+                </address>
             </div>
-
-        <!-- Conteúdos -->
-            <div class="footer-links">
-                <h3>Explore</h3>
-                <a href="#conteudos">Vídeos</a>
-                <a href="#conteudos">Documentos</a>
-                <a href="#conteudos">Quizzes</a>
-            </div>
-
-        <!-- Redes sociais -->
-            <div class="footer-social">
-                <h3>Redes sociais</h3>
-                <a href="#" target="_blank">Instagram</a>
-                <a href="#" target="_blank">YouTube</a>
-            </div>
-
         </div>
-
-    <!-- Rodapé inferior -->
-        <div class="footer-bottom">
-            <p>© 2026 Liga do Pulmão da Fisioterapia. Todos os direitos reservados.</p>
-            <p>Educação e cuidado com a saúde respiratória.</p>
-        </div>
-
     </footer>
     <script src="videos.js"></script>
     <script src="script.js"></script>

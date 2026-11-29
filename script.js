@@ -30,9 +30,21 @@ menu.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', fecharMenu);
 });
 
-// funções dos vídeos
+/* funções dos vídeos */
 
-// identifica o vídeo na barra de endereço (video.html?id=...)
+const NOMES_CATEGORIA = {
+    aquecimento: 'Aquecimento',
+    exercicios: 'Exercício',
+    educacao: 'Educativo',
+};
+
+const TEXTO_PROXIMO = {
+    aquecimento: 'Ir para o próximo aquecimento',
+    exercicios: 'Ir para o próximo exercício',
+    educacao: 'Ir para o próximo vídeo',
+};
+
+// identificador do vídeo na barra de endereço (video.html?id=...).
 function idDoVideo(video) {
     return video.youtube || 'exemplo' + videos.indexOf(video);
 }
@@ -44,7 +56,39 @@ function acharVideo(id) {
     });
 }
 
-// monta o card de vídeo (thumb, título, descrição e link)
+function formatarTempo(segundos) {
+    const minutos = Math.floor(segundos / 60);
+    const resto = segundos % 60;
+    return String(minutos).padStart(2, '0') + ':' + String(resto).padStart(2, '0');
+}
+
+// descobre o próximo vídeo e o texto do botão
+function acharProximo(video) {
+    const mesmoTipo = videos.filter(function (v) {
+        return v.categoria === video.categoria;
+    });
+    const proximo = mesmoTipo[mesmoTipo.indexOf(video) + 1];
+
+    if (proximo) {
+        return {
+            video: proximo,
+            texto: TEXTO_PROXIMO[video.categoria] || 'Ir para o próximo vídeo',
+        };
+    }
+
+    if (video.categoria === 'aquecimento') {
+        const primeiroExercicio = videos.find(function (v) {
+            return v.categoria === 'exercicios';
+        });
+        if (primeiroExercicio) {
+            return { video: primeiroExercicio, texto: 'Ir para os exercícios' };
+        }
+    }
+
+    return null;
+}
+
+// monta o card de um vídeo
 function criarCard(video) {
     const link = 'video.html?id=' + encodeURIComponent(idDoVideo(video));
     const imagem = video.youtube
@@ -52,31 +96,35 @@ function criarCard(video) {
         : '';
 
     const card = document.createElement('article');
-    card.className = 'video_card card_' + video.categoria;
+    card.className = 'video_card';
     card.innerHTML = `
-        <a class="video_thumb" href="${link}" tabindex="-1" aria-hidden="true">${imagem}</a>
+        <a class="video_thumb" href="${link}">${imagem}</a>
         <div class="video_info">
+            <span class="video_tag"></span>
             <h3></h3>
             <p></p>
-            <a class="video_link" href="${link}">Assistir ao vídeo</a>
         </div>`;
 
+    card.querySelector('.video_thumb').setAttribute('aria-label', 'Assistir ao vídeo: ' + video.titulo);
+
+    const tag = card.querySelector('.video_tag');
+    tag.className = 'video_tag tag_' + video.categoria;
+    tag.textContent = NOMES_CATEGORIA[video.categoria] || video.categoria;
     card.querySelector('h3').textContent = video.titulo;
     card.querySelector('p').textContent = video.descricao;
-    card.querySelector('.video_link').setAttribute('aria-label', 'Assistir ao vídeo: ' + video.titulo);
 
     return card;
 }
 
-// seção de vídeos
+/* seção de vídeos */
 
+// só roda na página que tem a lista de vídeos
 const listaVideos = document.getElementById('videos_lista');
 
 if (listaVideos) {
     const botoesFiltro = document.querySelectorAll('.videos_filtro');
     let categoriaAtual = 'todos';
 
-    // sistema de categorias
     function mostrarVideos() {
         const filtrados = videos.filter(function (video) {
             return categoriaAtual === 'todos' || video.categoria === categoriaAtual;
@@ -110,8 +158,9 @@ if (listaVideos) {
     mostrarVideos();
 }
 
-// página de vídeo (video.html)
+/* página do vídeo */
 
+// só roda na página que tem o player
 const playerVideo = document.getElementById('video_player');
 
 if (playerVideo) {
@@ -119,6 +168,80 @@ if (playerVideo) {
     const video = acharVideo(parametros.get('id'));
     const titulo = document.getElementById('video_titulo');
     const descricao = document.getElementById('video_descricao');
+
+    // cronômetro
+    function montarCronometro(video) {
+        const caixa = document.getElementById('cronometro');
+        const mostrador = document.getElementById('cronometro_tempo');
+        const botaoIniciar = document.getElementById('cronometro_iniciar');
+        const botaoReiniciar = document.getElementById('cronometro_reiniciar');
+        const aviso = document.getElementById('cronometro_aviso');
+
+        const duracao = Number(video.tempo);
+        let restante = duracao;
+        let intervalo = null;
+
+        function atualizar() {
+            mostrador.textContent = formatarTempo(restante);
+        }
+
+        function pausar(textoDoBotao) {
+            clearInterval(intervalo);
+            intervalo = null;
+            botaoIniciar.textContent = textoDoBotao;
+        }
+
+        function iniciar() {
+            if (restante === 0) {
+                restante = duracao;
+            }
+            aviso.textContent = '';
+            botaoIniciar.textContent = 'Pausar';
+
+            intervalo = setInterval(function () {
+                restante = restante - 1;
+                atualizar();
+
+                if (restante === 0) {
+                    pausar('Iniciar');
+                    aviso.textContent = 'Tempo!';
+                }
+            }, 1000);
+        }
+
+        botaoIniciar.addEventListener('click', function () {
+            if (intervalo) {
+                pausar('Continuar');
+            } else {
+                iniciar();
+            }
+        });
+
+        botaoReiniciar.addEventListener('click', function () {
+            pausar('Iniciar');
+            restante = duracao;
+            aviso.textContent = '';
+            atualizar();
+        });
+
+        atualizar();
+        caixa.hidden = false;
+    }
+
+    // preview do próximo vídeo
+    function montarProximo(video) {
+        const proximo = acharProximo(video);
+        if (!proximo) {
+            return;
+        }
+
+        const botao = document.getElementById('proximo_botao');
+        botao.href = 'video.html?id=' + encodeURIComponent(idDoVideo(proximo.video));
+        botao.textContent = proximo.texto;
+
+        document.getElementById('proximo_preview').appendChild(criarCard(proximo.video));
+        document.getElementById('proximo').hidden = false;
+    }
 
     if (video) {
         document.title = video.titulo + ' - Site LPF';
@@ -132,27 +255,20 @@ if (playerVideo) {
             iframe.allowFullscreen = true;
             playerVideo.appendChild(iframe);
         } else {
-            playerVideo.innerHTML = '<div class="video_player_vazio">Sem vídeo</div>';
+            playerVideo.innerHTML = '<div class="video_player_vazio">Vídeo em breve</div>';
         }
+
+        if (video.categoria !== 'educacao' && Number(video.tempo) > 0) {
+            montarCronometro(video);
+        }
+        montarProximo(video);
     } else {
         titulo.textContent = 'Vídeo não encontrado';
         descricao.textContent = 'Esse vídeo não existe ou foi removido. Volte e escolha outro na lista.';
         playerVideo.hidden = true;
     }
 
-    // o "Assista também". mostra primeiro os da mesma categoria
-    const outros = videos.filter(function (v) {
-        return v !== video;
-    });
-    const mesmaCategoria = outros.filter(function (v) {
-        return video && v.categoria === video.categoria;
-    });
-    const demais = outros.filter(function (v) {
-        return !mesmaCategoria.includes(v);
-    });
-
-    const sugestoes = document.getElementById('video_sugestoes');
-    mesmaCategoria.concat(demais).slice(0, 4).forEach(function (v) {
-        sugestoes.appendChild(criarCard(v));
-    });
+    if (document.getElementById('cronometro').hidden && document.getElementById('proximo').hidden) {
+        document.getElementById('video_lateral').hidden = true;
+    }
 }
