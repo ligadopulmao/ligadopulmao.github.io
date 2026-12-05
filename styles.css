@@ -196,6 +196,7 @@ nav a {
 }
 
 #sobre {
+    display: none;
     background-color: var(--off_white);
     border-top: 4px solid var(--azul_claro);
 }

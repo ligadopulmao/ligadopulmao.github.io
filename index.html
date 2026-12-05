@@ -11,7 +11,7 @@
 </head>
 <body>
     <header>
-        <a href="#hero" class="logo">
+        <a href="#hero" onclick="mostrarSecao('hero')" class="logo">
             <img src="midias/Logo.svg" alt="" class="logo_imagem">
             <span class="logo_texto">
                 <span class="logo_laranja">Liga do Pulmão</span>
@@ -27,15 +27,16 @@
 
         <nav id="menu">
             <ul>
-                <li><a href="#videos">Vídeos</a></li>
-                <li><a href="#sobre">Sobre nós</a></li>
-                <li><a href="#faq">Perguntas Frequentes</a></li>
+                <li><a href="#videos" onclick="mostrarSecao('videos')">Vídeos</a></li>
+                <li><a href="#sobre" onclick="mostrarSecao('sobre')">Sobre nós</a></li>
+                <!-- <li><a href="#faq">Perguntas Frequentes</a></li> -->
             </ul>
         </nav>
     </header>
 
     <main>
-        <div class="primeira_tela">
+        <div id="secao_principal">
+            <div class="primeira_tela">
             <section class="secao" id="hero">
                 <div class="hero_texto">
                     <h1>Bem-vindos à<br>Liga do Pulmão.</h1>
@@ -67,13 +68,14 @@
 
             <div class="videos_lista" id="videos_lista" aria-live="polite"></div>
         </section>
+        </div>
 
         <section class="secao" id="sobre">
             <h2>Sobre nós</h2>
             <p>Texto</p>
         </section>
 
-        <section class="secao" id="faq">
+        <!-- <section class="secao" id="faq">
             <h2>Perguntas frequentes</h2>
 
             <div class="faq_lista">
@@ -91,7 +93,7 @@
                     <summary>Pergunta 3</summary>
                     <p>Resposta 3</p>
                 </details>
-            </div>
+            </div> -->
         </section>
         
     </main>

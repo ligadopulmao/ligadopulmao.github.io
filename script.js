@@ -272,3 +272,30 @@ if (playerVideo) {
         document.getElementById('video_lateral').hidden = true;
     }
 }
+
+function mostrarSecao(secao) {
+    const secaoSobreNos = document.getElementById('sobre');
+    const secaoPrincipal = document.getElementById('secao_principal');
+
+    switch (secao) {
+        case "sobre":
+            secaoSobreNos.style.display = 'block';
+            secaoPrincipal.style.display = 'none';
+            rolarAteOElemento('sobre');
+            break;
+        case "videos":
+            secaoPrincipal.style.display = 'block';
+            secaoSobreNos.style.display = 'none';
+            break;
+        case "hero":
+            secaoPrincipal.style.display = 'block';
+            secaoSobreNos.style.display = 'none';
+            break;
+    }
+}
+
+function rolarAteOElemento(elementoId) {
+    document.getElementById(elementoId).scrollIntoView({
+        behavior: "smooth"
+    });
+}
