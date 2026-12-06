@@ -276,23 +276,18 @@ if (playerVideo) {
 function mostrarSecao(secao) {
     const secaoSobreNos = document.getElementById('sobre');
     const secaoPrincipal = document.getElementById('secao_principal');
+    const sobreNosOpcaoMenu = document.getElementById('sobre_nos_opcao_menu')
 
-    switch (secao) {
-        case "sobre":
-            secaoSobreNos.style.display = 'block';
-            secaoPrincipal.style.display = 'none';
-            rolarAteOElemento('sobre');
-            break;
-        case "videos":
-            secaoPrincipal.style.display = 'block';
-            secaoSobreNos.style.display = 'none';
-            rolarAteOElemento('videos');
-            break;
-        case "hero":
-            secaoPrincipal.style.display = 'block';
-            secaoSobreNos.style.display = 'none';
-            rolarAteOElemento('hero');
-            break;
+    sobreNosOpcaoMenu.classList.toggle('menu_ativo', secao === 'sobre');
+
+    if (secao === 'sobre') {
+        secaoSobreNos.style.display = 'block';
+        secaoPrincipal.style.display = 'none';
+        rolarAteOElemento('sobre');
+    } else {
+        secaoPrincipal.style.display = '';
+        secaoSobreNos.style.display = 'none';
+        rolarAteOElemento(secao);
     }
 }
 

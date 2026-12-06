@@ -895,3 +895,11 @@ footer {
 .secao h2 {
     font-family: var(--fonte_titulo);
 }
+
+a {
+    cursor: pointer;
+}
+
+.menu_ativo {
+    color: var(--laranja_escuro) !important;
+}
