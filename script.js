@@ -100,9 +100,11 @@ function criarCard(video) {
     card.innerHTML = `
         <a class="video_thumb" href="${link}">${imagem}</a>
         <div class="video_info">
+            <div>
+                <h3></h3>
+                <p></p>
+            </div>
             <span class="video_tag"></span>
-            <h3></h3>
-            <p></p>
         </div>`;
 
     card.querySelector('.video_thumb').setAttribute('aria-label', 'Assistir ao vídeo: ' + video.titulo);
