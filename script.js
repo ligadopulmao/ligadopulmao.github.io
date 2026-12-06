@@ -286,10 +286,12 @@ function mostrarSecao(secao) {
         case "videos":
             secaoPrincipal.style.display = 'block';
             secaoSobreNos.style.display = 'none';
+            rolarAteOElemento('videos');
             break;
         case "hero":
             secaoPrincipal.style.display = 'block';
             secaoSobreNos.style.display = 'none';
+            rolarAteOElemento('hero');
             break;
     }
 }
