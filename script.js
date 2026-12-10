@@ -246,10 +246,6 @@ if (playerVideo) {
         descricao.textContent = 'Esse vídeo não existe ou foi removido. Volte e escolha outro na lista.';
         playerVideo.hidden = true;
     }
-
-    if (document.getElementById('cronometro').hidden && document.getElementById('proximo').hidden) {
-        document.getElementById('video_lateral').hidden = true;
-    }
 }
 
 function mostrarSecao(secao) {

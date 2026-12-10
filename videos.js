@@ -31,13 +31,13 @@ const videos = [
     {
         categoria: "exercicios",
         titulo: "Alongamentos",
-        descricao: "6 alongamentos.",
+        descricao: "6 alongamentos feitos em sequência.",
         youtube: "2SwaFSv5mk8",
     },
     {
         categoria: "educacao",
         titulo: "Importância do exercício físico",
         descricao: "Aprenda sobre atividades e exercícios físicos",
-        youtube: "poB9SJZeYJw",
+        youtube: "XnEUr6nIi90",
     },
 ];
