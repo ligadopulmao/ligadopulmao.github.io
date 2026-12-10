@@ -30,6 +30,19 @@ menu.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', fecharMenu);
 });
 
+// destaque laranja do header quando clica
+menu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+        link.classList.remove('menu_piscar');
+        void link.offsetWidth; // força reiniciar a animação se clicar de novo
+        link.classList.add('menu_piscar');
+    });
+
+    link.addEventListener('animationend', function () {
+        link.classList.remove('menu_piscar');
+    });
+});
+
 /* funções dos vídeos */
 
 const NOMES_CATEGORIA = {
@@ -269,4 +282,70 @@ if (window.location.hash === '#sobre' && document.getElementById('sobre')) {
 
     // tira o #sobre do endereço, senão atualizar a página reabriria a seção
     history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+
+/* carrossel de fotos (sobre nós) */
+
+const carrossel = document.getElementById('carrossel');
+
+if (carrossel) {
+    const trilho = carrossel.querySelector('.carrossel_trilho');
+    const total = trilho.children.length;
+    const areaPontos = carrossel.querySelector('.carrossel_pontos');
+    const pontos = [];
+    let atual = 0;
+
+    function irParaFoto(numero) {
+        atual = (numero + total) % total;
+        trilho.style.transform = 'translateX(-' + atual * 100 + '%)';
+
+        pontos.forEach(function (ponto, i) {
+            ponto.setAttribute('aria-current', i === atual);
+        });
+    }
+
+    if (total < 2) {
+        carrossel.classList.add('carrossel_unico');
+    } else {
+        for (let i = 0; i < total; i++) {
+            const ponto = document.createElement('button');
+            ponto.type = 'button';
+            ponto.className = 'carrossel_ponto';
+            ponto.setAttribute('aria-label', 'Ir para a foto ' + (i + 1) + ' de ' + total);
+            ponto.addEventListener('click', function () {
+                irParaFoto(i);
+            });
+            areaPontos.appendChild(ponto);
+            pontos.push(ponto);
+        }
+    }
+
+    carrossel.querySelector('.carrossel_anterior').addEventListener('click', function () {
+        irParaFoto(atual - 1);
+    });
+
+    carrossel.querySelector('.carrossel_proxima').addEventListener('click', function () {
+        irParaFoto(atual + 1);
+    });
+
+    // arrastar o dedo no celular
+    let inicioToque = null;
+
+    carrossel.addEventListener('touchstart', function (evento) {
+        inicioToque = evento.touches[0].clientX;
+    }, { passive: true });
+
+    carrossel.addEventListener('touchend', function (evento) {
+        if (inicioToque === null) {
+            return;
+        }
+        const diferenca = evento.changedTouches[0].clientX - inicioToque;
+        inicioToque = null;
+
+        if (Math.abs(diferenca) > 40) {
+            irParaFoto(diferenca < 0 ? atual + 1 : atual - 1);
+        }
+    });
+
+    irParaFoto(0);
 }

@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Sora:wght@700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="midias/Logo.svg" type="image/svg+xml">
     <title>Site LPF</title>
 </head>
 
@@ -74,25 +75,36 @@
 
         <section class="secao" id="sobre">
             <h2>Sobre nós</h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer condimentum metus et commodo auctor.
-                Praesent condimentum iaculis nisl non sagittis. Pellentesque vel bibendum libero. Nunc vel nunc risus.
-                Curabitur eget risus malesuada, viverra risus et, laoreet mauris. Integer viverra neque eget venenatis
-                mollis. Aenean ut luctus tellus. Etiam semper justo vehicula tempus imperdiet.
+            <p class="sobre_subtitulo">Conheça um pouco da Liga!</p>
 
-                Mauris metus dolor, sollicitudin ac dui eu, commodo vehicula arcu. Interdum et malesuada fames ac ante
-                ipsum primis in faucibus. Nam sagittis aliquam neque, ac vehicula nunc gravida eu. Quisque quis
-                pellentesque ligula, vel iaculis tellus. Pellentesque id porttitor leo. Nulla enim nibh, malesuada a
-                nibh non, commodo dictum lorem. Quisque et ex massa. Fusce risus velit, semper at ultricies id, feugiat
-                vitae nunc. Integer vel odio ex. Etiam ac lorem arcu.
+            <div class="sobre_grade">
+                <div class="sobre_texto">
+                    <p>A Liga do Pulmão da Fisioterapia – UFC é um projeto de extensão vinculado ao Departamento de Fisioterapia da Universidade Federal do Ceará (UFC), que oferece gratuitamente um programa de reabilitação física para pacientes com condições respiratórias crônicas em acompanhamento ambulatorial no Hospital Universitário Walter Cantídio (HUWC).</p>
 
-                Mauris sollicitudin iaculis leo, at lobortis augue fermentum eget. Nullam a ante vel metus porta
-                ullamcorper. Mauris quis mi viverra, ullamcorper lacus id, ultrices enim. Ut vel nulla nunc. Sed
-                eleifend pulvinar sagittis. Pellentesque porta sit amet massa eu vestibulum. Duis non elit justo. Donec
-                viverra suscipit condimentum. Nulla facilisis urna vulputate dolor tincidunt tristique. Maecenas tempor
-                suscipit nibh, eu vestibulum dui viverra vitae. Pellentesque porta tempor sem eget suscipit. Curabitur
-                mollis lectus ac pellentesque lobortis. Ut vulputate sapien nec porttitor euismod. Vivamus ullamcorper
-                magna enim, vel gravida tellus semper sit amet.
-            </p>
+                    <p>O programa tem como foco a promoção da saúde, a melhora da capacidade funcional e da qualidade de vida dos pacientes, por meio de um programa de exercícios físicos estruturado e baseado em evidências científicas. As atividades incluem exercícios aeróbicos, treinamento resistido e exercícios de equilíbrio, respeitando as necessidades e capacidades individuais dos participantes.</p>
+
+                    <p class="sobre_destaque">A Liga é coordenada pelos professores Dr. Magno Formiga e Dr. Rafael Mesquita, e reúne estudantes de graduação e pós-graduação, residentes e fisioterapeutas já formados, promovendo um ambiente de integração e formação continuada.</p>
+
+                    <p>Além da assistência direta aos pacientes, a Liga desenvolve ações de educação e conscientização sobre saúde pulmonar, com iniciativas voltadas à prevenção, ao reconhecimento e ao cuidado das doenças respiratórias. Entre suas atividades anteriores, destacam-se a realização de mutirões de avaliação da capacidade física e de testes de função pulmonar, incluindo espirometria, em campanhas alusivas a datas como o Dia Mundial da Doença Pulmonar Obstrutiva Crônica (DPOC).</p>
+                </div>
+
+                <!-- para adicionar uma foto, copie uma linha <img> e troque o nome do arquivo. resolução recomendada: 1500x1000 (3:2)-->
+                <div class="carrossel" id="carrossel" role="region" aria-roledescription="carrossel" aria-label="Fotos da Liga do Pulmão">
+                    <div class="carrossel_janela">
+                        <div class="carrossel_trilho">
+                            <img src="midias/foto1.jpg" alt="Foto das atividades da Liga do Pulmão" loading="lazy">
+                            <img src="midias/foto2.jpg" alt="Foto das atividades da Liga do Pulmão" loading="lazy">
+                            <img src="midias/foto3.jpg" alt="Foto das atividades da Liga do Pulmão" loading="lazy">
+                            <img src="midias/foto4.jpg" alt="Foto das atividades da Liga do Pulmão" loading="lazy">
+                            <img src="midias/foto5.jpg" alt="Foto das atividades da Liga do Pulmão" loading="lazy">
+                        </div>
+                    </div>
+                    <button type="button" class="carrossel_botao carrossel_anterior" aria-label="Foto anterior"></button>
+                    <button type="button" class="carrossel_botao carrossel_proxima" aria-label="Próxima foto"></button>
+                    <div class="carrossel_pontos"></div>
+                </div>
+            </div>
+            <p class="sobre_creditos">Site e vídeos desenvolvidos por Beatriz Figueiredo Monteiro, Caio Wesley Teixeira Lima, Maria Soraia Dias Alves, Miguel Elias Teixeira Brito e Paulo Bessa Pires.<br>Produto do Projeto Integrado de Extensão do curso de Sistemas e Mídias Digitais, 2026.</p>
         </section>
 
         <!-- <section class="secao" id="faq">
@@ -113,8 +125,8 @@
                     <summary>Pergunta 3</summary>
                     <p>Resposta 3</p>
                 </details>
-            </div> -->
-        </section>
+            </div>
+        </section>-->
 
     </main>
 
@@ -129,9 +141,9 @@
                 <h2>Redes sociais</h2>
                 <ul>
                     <li><a href="https://www.instagram.com/ligadopulmaofisioufc/" target="_blank"
-                            rel="noopener noreferrer">Instagram</a></li>
+                            rel="noopener noreferrer"><img src="midias/logo_instagram.png" alt="" class="footer_rede_icone">Instagram</a></li>
                     <li><a href="https://www.youtube.com/@LigadoPulm%C3%A3odaFisioterapiaUFC" target="_blank"
-                            rel="noopener noreferrer">YouTube</a></li>
+                            rel="noopener noreferrer"><img src="midias/logo_youtube.png" alt="" class="footer_rede_icone">YouTube</a></li>
                 </ul>
             </div>
 
