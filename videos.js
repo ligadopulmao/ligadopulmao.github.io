@@ -30,8 +30,8 @@ const videos = [
     },
     {
         categoria: "educacao",
-        titulo: "Educativo 1",
-        descricao: "Exemplo",
-        youtube: "",
+        titulo: "Importância do exercício físico",
+        descricao: "Aprenda sobre atividades e exercícios físicos",
+        youtube: "poB9SJZeYJw",
     },
 ];
