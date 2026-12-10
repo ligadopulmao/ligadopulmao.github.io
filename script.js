@@ -38,12 +38,6 @@ const NOMES_CATEGORIA = {
     educacao: 'Educativo',
 };
 
-const TEXTO_PROXIMO = {
-    aquecimento: 'Ir para o próximo aquecimento',
-    exercicios: 'Ir para o próximo exercício',
-    educacao: 'Ir para o próximo vídeo',
-};
-
 // identificador do vídeo na barra de endereço (video.html?id=...).
 function idDoVideo(video) {
     return video.youtube || 'exemplo' + videos.indexOf(video);
@@ -60,32 +54,6 @@ function formatarTempo(segundos) {
     const minutos = Math.floor(segundos / 60);
     const resto = segundos % 60;
     return String(minutos).padStart(2, '0') + ':' + String(resto).padStart(2, '0');
-}
-
-// descobre o próximo vídeo e o texto do botão
-function acharProximo(video) {
-    const mesmoTipo = videos.filter(function (v) {
-        return v.categoria === video.categoria;
-    });
-    const proximo = mesmoTipo[mesmoTipo.indexOf(video) + 1];
-
-    if (proximo) {
-        return {
-            video: proximo,
-            texto: TEXTO_PROXIMO[video.categoria] || 'Ir para o próximo vídeo',
-        };
-    }
-
-    if (video.categoria === 'aquecimento') {
-        const primeiroExercicio = videos.find(function (v) {
-            return v.categoria === 'exercicios';
-        });
-        if (primeiroExercicio) {
-            return { video: primeiroExercicio, texto: 'Ir para os exercícios' };
-        }
-    }
-
-    return null;
 }
 
 // monta o card de um vídeo
@@ -232,16 +200,12 @@ if (playerVideo) {
 
     // preview do próximo vídeo
     function montarProximo(video) {
-        const proximo = acharProximo(video);
+        const proximo = videos[videos.indexOf(video) + 1];
         if (!proximo) {
-            return;
+            return; // último vídeo da lista: não tem "A seguir"
         }
 
-        const botao = document.getElementById('proximo_botao');
-        botao.href = 'video.html?id=' + encodeURIComponent(idDoVideo(proximo.video));
-        botao.textContent = proximo.texto;
-
-        document.getElementById('proximo_preview').appendChild(criarCard(proximo.video));
+        document.getElementById('proximo_preview').appendChild(criarCard(proximo));
         document.getElementById('proximo').hidden = false;
     }
 
@@ -297,4 +261,12 @@ function rolarAteOElemento(elementoId) {
     document.getElementById(elementoId).scrollIntoView({
         behavior: "smooth"
     });
+}
+
+//acessa o sobre nós vindo da página de vídeos
+if (window.location.hash === '#sobre' && document.getElementById('sobre')) {
+    mostrarSecao('sobre');
+
+    // tira o #sobre do endereço, senão atualizar a página reabriria a seção
+    history.replaceState(null, '', window.location.pathname + window.location.search);
 }

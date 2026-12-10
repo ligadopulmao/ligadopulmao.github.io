@@ -29,6 +29,12 @@ const videos = [
         tempo: 60,
     },
     {
+        categoria: "exercicios",
+        titulo: "Alongamentos",
+        descricao: "6 alongamentos.",
+        youtube: "2SwaFSv5mk8",
+    },
+    {
         categoria: "educacao",
         titulo: "Importância do exercício físico",
         descricao: "Aprenda sobre atividades e exercícios físicos",

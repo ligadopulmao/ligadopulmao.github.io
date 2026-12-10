@@ -30,8 +30,8 @@
 
         <nav id="menu">
             <ul>
-                <li><a onclick="mostrarSecao('videos')">Vídeos</a></li>
-                <li><a id="sobre_nos_opcao_menu" onclick="mostrarSecao('sobre')">Sobre nós</a></li>
+                <li><a href="#videos" onclick="mostrarSecao('videos'); return false;">Vídeos</a></li>
+                <li><a href="#sobre" id="sobre_nos_opcao_menu" onclick="mostrarSecao('sobre'); return false;">Sobre nós</a></li>
                 <!-- <li><a href="#faq">Perguntas Frequentes</a></li> -->
             </ul>
         </nav>
@@ -57,11 +57,8 @@
                 <h2>Vídeos</h2>
 
                 <div class="aviso" role="note">
-                    <div class="aviso_texto">
-                        <strong>Importante</strong>
-                        <p>Os vídeos deste site não substituem a orientação de um fisioterapeuta ou médico. Se sentir
-                            qualquer mal-estar, pare o exercício e procure um médico.</p>
-                    </div>
+                    <span class="aviso_icone" aria-hidden="true">i</span>
+                    <p>Os vídeos deste site não substituem a orientação de um fisioterapeuta ou médico.</p>
                 </div>
 
                 <div class="videos_filtros" role="group" aria-label="Categorias de vídeos">
