@@ -15,7 +15,7 @@
 
 <body>
     <header>
-        <a onclick="mostrarSecao('hero')" class="logo">
+        <a href="#hero" onclick="mostrarSecao('hero'); return false;" class="logo">
             <img src="midias/Logo.svg" alt="" class="logo_imagem">
             <span class="logo_texto">
                 <span class="logo_laranja">Liga do Pulmão</span>
@@ -46,7 +46,7 @@
                         <h1>Bem-vindos à<br>Liga do Pulmão.</h1>
                         <p>Projeto de pesquisa e extensão da UFC em reabilitação e saúde pulmonar. Assista a vídeos de
                             exercícios e conteúdos educativos no conforto de casa.</p>
-                        <a class="botao" onclick="rolarAteOElemento('videos')">Conheça os vídeos</a>
+                        <a class="botao" href="#videos" onclick="rolarAteOElemento('videos'); return false;">Conheça os vídeos</a>
                     </div>
 
                     <img src="midias/Logo.svg" alt="" class="hero_imagem">

@@ -207,11 +207,6 @@ nav a {
     border-top: 4px solid var(--azul_claro);
 }
 
-footer {
-    background-color: var(--azul_marinho);
-    min-height: 150px;
-}
-
 .menu_botao {
     display: none;
 }
@@ -641,7 +636,6 @@ footer {
     display: none;
     position: absolute;
     top: calc(100% + 10px);
-    right: 50;
     width: 250px;
     padding: 15px;
 
@@ -780,6 +774,7 @@ footer {
 footer {
     padding: 48px 10%;
     background-color: var(--azul_marinho);
+    min-height: 150px;
     color: #ffffff;
 }
 
