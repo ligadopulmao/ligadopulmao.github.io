@@ -626,9 +626,8 @@ nav a {
     top: -32px;
 }
 
-.cronometro_info_botao img {
-    width: 24px;
-    height: 24px;
+.cronometro_info_botao .aviso_icone {
+    margin-top: 0;
 }
 
 /* CAIXA EXPLICATIVA */
@@ -672,10 +671,20 @@ nav a {
     gap: 16px;
 }
 
-.cronometro .botao {
+.cronometro_iniciar {
+    padding: 12px 28px;
     font-family: inherit;
-    border: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--azul_marinho);
+    background: none;
+    border: 2px solid var(--azul_marinho);
+    border-radius: 999px;
     cursor: pointer;
+}
+
+.cronometro_iniciar:hover {
+    background-color: var(--fundo_azul_suave);
 }
 
 .cronometro_reiniciar {
@@ -698,7 +707,7 @@ nav a {
     color: var(--azul_marinho);
 }
 
-.cronometro .botao:focus-visible,
+.cronometro_iniciar:focus-visible,
 .cronometro_reiniciar:focus-visible {
     outline: 3px solid var(--azul_marinho);
     outline-offset: 3px;
