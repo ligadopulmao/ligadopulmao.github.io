@@ -574,7 +574,7 @@ footer {
 }
 
 #video_titulo {
-    margin: 24px 0 12px;
+    margin: 48px 0 12px;
     font-size: 1.8rem;
     line-height: 1.25;
     color: var(--azul_marinho);
@@ -594,6 +594,7 @@ footer {
 
 /* cronômetro */
 .cronometro {
+    margin-top: 20px;
     margin-bottom: 32px;
     padding: 24px;
     text-align: center;
@@ -605,6 +606,51 @@ footer {
 .cronometro h2 {
     margin-bottom: 8px;
     font-size: 1.2rem;
+}
+
+/* BOTÃO DE INFORMAÇÃO */
+.cronometro_info {
+    position: relative;
+}
+
+.cronometro_info_botao {
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: -32px;
+}
+
+.cronometro_info_botao img {
+    width: 24px;
+    height: 24px;
+}
+
+/* CAIXA EXPLICATIVA */
+.cronometro_info_texto {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 50;
+    width: 250px;
+    padding: 15px;
+
+    background-color: white;
+    color: #333;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    z-index: 10;
+}
+
+/* MOSTRAR AO PASSAR O MOUSE OU FOCAR */
+.cronometro_info:hover .cronometro_info_texto,
+.cronometro_info:focus-within .cronometro_info_texto,
+.cronometro_info.aberto .cronometro_info_texto {
+    display: block;
 }
 
 .cronometro_tempo {

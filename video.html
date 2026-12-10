@@ -29,7 +29,6 @@
             <ul>
                 <li><a href="index.html#videos">Vídeos</a></li>
                 <li><a href="index.html#sobre">Sobre nós</a></li>
-                <li><a href="index.html#faq">Perguntas Frequentes</a></li>
             </ul>
         </nav>
     </header>
@@ -40,14 +39,38 @@
                 <a href="index.html#videos" class="voltar_link">Voltar para todos os vídeos</a>
 
                 <div class="video_player" id="video_player"></div>
-
-                <h1 id="video_titulo"></h1>
-                <p id="video_descricao"></p>
             </div>
 
             <aside class="video_lateral" id="video_lateral">
+                <h1 id="video_titulo"></h1>
+                <p id="video_descricao"></p>
                 <div class="cronometro" id="cronometro" hidden>
                     <h2>Cronômetro</h2>
+                    <div class="cronometro_info">
+                        <button
+                            type="button"
+                            class="cronometro_info_botao"
+                            id="cronometro_info_botao"
+                            aria-label="Como utilizar o cronômetro"
+                            aria-expanded="false"
+                            aria-controls="cronometro_info_texto"
+                        >
+                            <img src="midias/info.svg" alt="">
+                        </button>
+
+                        <div
+                            class="cronometro_info_texto"
+                            id="cronometro_info_texto"
+                            role="tooltip"
+                        >
+                            <p>
+                                O cronômetro irá lhe ajudar a marcar o tempo necessário.
+                                Pressione o botão Iniciar para começar a contagem do tempo, e 
+                                utilize o botão Reiniciar para zerar o cronômetro e começar novamente.
+                            </p>
+                        </div>
+
+                    </div>
                     <p class="cronometro_tempo" id="cronometro_tempo">00:00</p>
                     <div class="cronometro_botoes">
                         <button type="button" class="botao" id="cronometro_iniciar">Iniciar</button>
