@@ -1,1 +1,1 @@
-Site para a Liga do Pulmão da Fisioterapia.
+Site para a Liga do Pulmão da Fisioterapia - Universidade Federal do Ceará.

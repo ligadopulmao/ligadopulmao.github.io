@@ -211,6 +211,31 @@ if (playerVideo) {
         caixa.hidden = false;
     }
 
+    // textos da caixa de orientações
+    const ORIENTACOES = {
+        exercicioComCronometro: 'Para realizar este exercício, primeiro assista ao vídeo com atenção e siga as instruções. Em seguida, se desejar, utilize o cronômetro para marcar o tempo.',
+        exercicioSemCronometro: 'Para realizar este exercício, primeiro assista ao vídeo com atenção e siga as instruções.',
+        educativo: 'Este conteúdo foi preparado para ajudar você a compreender melhor o cuidado com a sua saúde respiratória.',
+        comProximo: 'Ao concluir, siga para o próximo vídeo indicado em “A seguir”.',
+        ultimo: 'Não há mais vídeos após este. Clique em "Voltar para todos os vídeos" no topo da página para navegar pelos vídeos.',
+    };
+
+    // o texto muda conforme o tipo do vídeo, se tem cronômetro e se existe um "a seguir"
+    function montarOrientacoes(video, temCronometro, temProximo) {
+        let corpo = ORIENTACOES.educativo;
+        if (video.categoria !== 'educacao') {
+            corpo = temCronometro ? ORIENTACOES.exercicioComCronometro : ORIENTACOES.exercicioSemCronometro;
+        }
+        const final = temProximo ? ORIENTACOES.comProximo : ORIENTACOES.ultimo;
+
+        const area = document.getElementById('orientacoes_texto');
+        [corpo, final].forEach(function (texto) {
+            const paragrafo = document.createElement('p');
+            paragrafo.textContent = texto;
+            area.appendChild(paragrafo);
+        });
+    }
+
     // preview do próximo vídeo
     function montarProximo(video) {
         const proximo = videos[videos.indexOf(video) + 1];
@@ -220,6 +245,40 @@ if (playerVideo) {
 
         document.getElementById('proximo_preview').appendChild(criarCard(proximo));
         document.getElementById('proximo').hidden = false;
+    }
+
+    // aviso "Orientações" no celular
+    function montarAvisoOrientacoes() {
+        const aviso = document.getElementById('orientacoes_aviso');
+        const caixa = document.getElementById('video_orientacoes');
+        const umaColuna = window.matchMedia('(max-width: 1100px)');
+
+        // no computador não aparece
+        if (!umaColuna.matches) {
+            return;
+        }
+
+        function esconder() {
+            aviso.classList.remove('orientacoes_aviso_visivel');
+            observador.disconnect();
+        }
+
+        const observador = new IntersectionObserver(function (entradas) {
+            const entrada = entradas[0];
+            const jaPassou = entrada.boundingClientRect.top < 0;
+
+            if (entrada.isIntersecting || jaPassou) {
+                esconder();
+            }
+        });
+
+        observador.observe(caixa);
+        aviso.classList.add('orientacoes_aviso_visivel');
+
+        aviso.addEventListener('click', function () {
+            esconder();
+            rolarAteOElemento('video_orientacoes');
+        });
     }
 
     if (video) {
@@ -237,14 +296,20 @@ if (playerVideo) {
             playerVideo.innerHTML = '<div class="video_player_vazio">Vídeo em breve</div>';
         }
 
-        if (video.categoria !== 'educacao' && Number(video.tempo) > 0) {
+        const temCronometro = video.categoria !== 'educacao' && Number(video.tempo) > 0;
+        const temProximo = Boolean(videos[videos.indexOf(video) + 1]);
+
+        if (temCronometro) {
             montarCronometro(video);
         }
         montarProximo(video);
+        montarOrientacoes(video, temCronometro, temProximo);
+        montarAvisoOrientacoes();
     } else {
         titulo.textContent = 'Vídeo não encontrado';
         descricao.textContent = 'Esse vídeo não existe ou foi removido. Volte e escolha outro na lista.';
         playerVideo.hidden = true;
+        document.getElementById('video_orientacoes').hidden = true;
     }
 }
 

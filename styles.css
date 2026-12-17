@@ -445,6 +445,13 @@ nav a {
     margin-bottom: 8px;
     font-size: 1rem;
     line-height: 1.5;
+
+    /* limita a descrição a 2 linhas nos cards */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
 }
 
 /* contorno pra navegação por teclado */
@@ -520,10 +527,13 @@ nav a {
     background-color: var(--off_white);
 }
 
+/* três colunas: orientações | vídeo vertical | título, cronômetro e "a seguir".
+   a largura do vídeo acompanha a altura da tela (9:16), para ele caber sem precisar rolar */
 .pagina_video_grade {
+    --largura_video: clamp(240px, calc((100svh - 260px) * 9 / 16), 400px);
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    gap: 48px;
+    grid-template-columns: minmax(0, 1fr) var(--largura_video) minmax(0, 1fr);
+    gap: 40px;
     align-items: start;
 }
 
@@ -553,7 +563,7 @@ nav a {
 }
 
 .video_player {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 9 / 16;
     overflow: hidden;
     background-color: var(--azul_claro);
     border-radius: 16px;
@@ -576,7 +586,7 @@ nav a {
 }
 
 #video_titulo {
-    margin: 48px 0 12px;
+    margin: 0 0 12px;
     font-size: 1.8rem;
     line-height: 1.25;
     color: var(--azul_marinho);
@@ -586,6 +596,27 @@ nav a {
     max-width: 70ch;
     font-size: 1.15rem;
     line-height: 1.6;
+}
+
+/* caixa de orientações */
+.video_orientacoes {
+    padding-left: 20px;
+    border-left: 4px solid var(--azul_claro);
+}
+
+.video_orientacoes h2 {
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+    color: var(--azul_claro);
+}
+
+.video_orientacoes p {
+    font-size: 1.05rem;
+    line-height: 1.65;
+}
+
+.video_orientacoes p + p {
+    margin-top: 14px;
 }
 
 .video_lateral h2 {
@@ -747,6 +778,62 @@ nav a {
     display: none;
 }
 
+@media (max-width: 1100px) {
+    .pagina_video {
+        padding: 24px 6% 56px;
+        text-align: center;
+    }
+
+    .pagina_video_grade {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 0;
+    }
+
+    .video_lateral {
+        display: contents;
+    }
+
+    .video_player {
+        order: 1;
+        width: min(100%, 320px);
+    }
+
+    #video_titulo {
+        order: 2;
+        margin: 24px 0 8px;
+    }
+
+    #video_descricao {
+        order: 3;
+        margin-bottom: 56px;
+    }
+
+    .video_orientacoes {
+        order: 4;
+        margin-bottom: 56px;
+        text-align: left;
+    }
+
+    .cronometro {
+        order: 5;
+        margin: 0 0 36px;
+    }
+
+    .proximo {
+        order: 6;
+        margin: 0;
+    }
+
+    #video_titulo,
+    #video_descricao,
+    .video_orientacoes,
+    .cronometro,
+    .proximo {
+        width: min(100%, 560px);
+    }
+}
+
 @media (max-width: 960px) {
     /* centraliza no celular/telas menores */
     #videos {
@@ -756,16 +843,6 @@ nav a {
 
     .videos_filtros {
         justify-content: center;
-    }
-
-    .pagina_video {
-        padding: 24px 6% 56px;
-        text-align: center;
-    }
-
-    .pagina_video_grade {
-        grid-template-columns: 1fr;
-        gap: 30px;
     }
 
     .video_tag {
@@ -1188,4 +1265,64 @@ a {
 
 .footer_bloco a:active .footer_rede_icone {
     transform: scale(0.85);
+}
+
+/* aviso "Orientações" pra celular */
+.orientacoes_aviso {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+    .orientacoes_aviso {
+        position: fixed;
+        left: 50%;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 8px 20px;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: bold;
+        color: var(--azul_marinho);
+        background-color: var(--off_white);
+        border: 2px solid var(--azul_marinho);
+        border-radius: 999px;
+        box-shadow: 0 4px 12px black;
+        cursor: pointer;
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translate(-50%, 16px);
+        transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+    }
+
+    .orientacoes_aviso_visivel {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+    }
+
+    .orientacoes_aviso:focus-visible {
+        outline: 3px solid var(--laranja);
+        outline-offset: 3px;
+    }
+}
+
+/* setinha pra baixo */
+.orientacoes_aviso_seta {
+    width: 9px;
+    height: 9px;
+    margin-top: -4px;
+    border-right: 3px solid currentColor;
+    border-bottom: 3px solid currentColor;
+    transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orientacoes_aviso {
+        transition: none;
+    }
 }

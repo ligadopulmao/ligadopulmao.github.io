@@ -35,12 +35,16 @@
     </header>
 
     <main class="pagina_video">
-        <div class="pagina_video_grade">
-            <div class="video_principal">
-                <a href="index.html#videos" class="voltar_link">Voltar para todos os vídeos</a>
+        <a href="index.html#videos" class="voltar_link">Voltar para todos os vídeos</a>
 
-                <div class="video_player" id="video_player"></div>
-            </div>
+        <!-- três colunas no computador: orientações | vídeo | título, cronômetro e "a seguir" -->
+        <div class="pagina_video_grade">
+            <section class="video_orientacoes" id="video_orientacoes" aria-labelledby="orientacoes_titulo">
+                <h2 id="orientacoes_titulo">Orientações</h2>
+                <div id="orientacoes_texto"></div>
+            </section>
+
+            <div class="video_player" id="video_player"></div>
 
             <aside class="video_lateral" id="video_lateral">
                 <h1 id="video_titulo"></h1>
@@ -88,9 +92,14 @@
         </div>
     </main>
 
+    <button type="button" class="orientacoes_aviso" id="orientacoes_aviso">
+        Orientações
+        <span class="orientacoes_aviso_seta" aria-hidden="true"></span>
+    </button>
+
     <footer>
         <div class="footer_conteudo">
-            <a href="#hero" class="footer_logo">
+            <a href="index.html#hero" class="footer_logo">
                 <img src="midias/logo_footer.png" alt="Liga do Pulmão da Fisioterapia - UFC: voltar ao início"
                     class="footer_logo_imagem">
             </a>
