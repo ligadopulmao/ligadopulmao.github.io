@@ -7,7 +7,7 @@
     titulo     -> o título do vídeo
     descricao  -> a descrição do vídeo
     youtube    -> o código do vídeo no youtube. ele fica no link do vídeo:
-                  youtube.com/watch?v=ESTE_CODIGO   ou   youtu.be/ESTE_CODIGO
+                  youtube.com/watch?v=ESTE_CODIGO   ou   youtu.be/ESTE_CODIGO   ou   youtube.com/shorts/ESTE_CODIGO
     tempo      -> (opcional) tempo do cronômetro, EM SEGUNDOS. 90 = 1 minuto e 30 segundos
                   se não tiver, o cronômetro não aparece
 
