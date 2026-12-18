@@ -1,7 +1,7 @@
 /*
     lista de vídeos
 
-    para adicionar um vídeo:
+    para adicionar um vídeo, copia um bloco do "{" até o "},"
 
     categoria  -> "aquecimento", "exercicios" ou "educacao"
     titulo     -> o título do vídeo
@@ -29,13 +29,6 @@ const videos = [
     },
     {
         categoria: "exercicios",
-        titulo: "Alongamentos",
-        descricao: "6 alongamentos, 20 segundos de cada lado.",
-        youtube: "2SwaFSv5mk8",
-        tempo: 20,
-    },
-    {
-        categoria: "exercicios",
         titulo: "Exercícios de Força Muscular",
         descricao: "6 exercícios, feitos no seu ritmo.",
         youtube: "GitsnvQRAHY",
@@ -46,6 +39,13 @@ const videos = [
         descricao: "Caminhada por pelo menos 30 minutos.",
         youtube: "nRgqRwUDsRo",
         tempo: 1800,
+    },
+    {
+        categoria: "exercicios",
+        titulo: "Alongamentos",
+        descricao: "6 alongamentos, 20 segundos de cada lado.",
+        youtube: "2SwaFSv5mk8",
+        tempo: 20,
     },
     {
         categoria: "educacao",
