@@ -53,10 +53,6 @@ header {
     border-bottom: 1px solid var(--linha_header);
 }
 
-header.com_borda {
-    border-bottom-color: var(--linha_header);
-}
-
 .logo {
     display: flex;
     align-items: center;
@@ -199,11 +195,6 @@ nav a {
 #sobre {
     display: none;
     background-color: var(--off_white);
-    border-top: 4px solid var(--azul_claro);
-}
-
-#faq {
-    background-color: var(--fundo_azul_suave);
     border-top: 4px solid var(--azul_claro);
 }
 
@@ -527,8 +518,6 @@ nav a {
     background-color: var(--off_white);
 }
 
-/* três colunas: orientações | vídeo vertical | título, cronômetro e "a seguir".
-   a largura do vídeo acompanha a altura da tela (9:16), para ele caber sem precisar rolar */
 .pagina_video_grade {
     --largura_video: clamp(240px, calc((100svh - 260px) * 9 / 16), 400px);
     display: grid;
@@ -661,7 +650,7 @@ nav a {
     margin-top: 0;
 }
 
-/* CAIXA EXPLICATIVA */
+/* caixa explicativa */
 .cronometro_info_texto {
     display: none;
     position: absolute;
@@ -677,9 +666,8 @@ nav a {
     z-index: 10;
 }
 
-/* MOSTRAR AO PASSAR O MOUSE OU FOCAR */
+/* mostrar ao passar o mouse ou clicar */
 .cronometro_info:hover .cronometro_info_texto,
-.cronometro_info:focus-within .cronometro_info_texto,
 .cronometro_info.aberto .cronometro_info_texto {
     display: block;
 }
@@ -929,10 +917,9 @@ footer {
 }
 
 
-/* sobre e faq */
+/* sobre nós */
 
-#sobre,
-#faq {
+#sobre {
     padding: 60px 10% 80px;
 }
 
@@ -942,77 +929,11 @@ footer {
     color: var(--texto);
 }
 
-#faq h2 {
-    margin-bottom: 24px;
-    font-size: 2.2rem;
-    color: var(--azul_marinho);
-}
-
-.faq_lista {
-    max-width: 900px;
-}
-
-.faq_item + .faq_item {
-    border-top: 1px solid var(--linha_header);
-}
-
-.faq_item summary {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    padding: 20px 0;
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: var(--azul_marinho);
-    cursor: pointer;
-    list-style: none;
-}
-
-.faq_item summary::-webkit-details-marker {
-    display: none;
-}
-
-.faq_item summary::after {
-    content: "";
-    flex-shrink: 0;
-    width: 10px;
-    height: 10px;
-    margin-top: -5px;
-    border-right: 3px solid var(--azul_marinho);
-    border-bottom: 3px solid var(--azul_marinho);
-    transform: rotate(45deg);
-    transition: transform 0.2s;
-}
-
-.faq_item[open] summary::after {
-    margin-top: 5px;
-    transform: rotate(-135deg);
-}
-
-.faq_item p {
-    padding-bottom: 20px;
-    font-size: 1.1rem;
-    line-height: 1.6;
-}
-
-.faq_item summary:focus-visible {
-    outline: 3px solid var(--azul_marinho);
-    outline-offset: 2px;
-}
-
 @media (max-width: 960px) {
-    #sobre,
-    #faq {
+    #sobre {
         padding: 40px 6% 56px;
         text-align: center;
     }
-
-    /* Perguntas e respostas ficam à esquerda (setas ao lado), só o título é centralizado */
-    .faq_item {
-        text-align: left;
-    }
-
 }
 
 .secao h2 {

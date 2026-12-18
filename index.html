@@ -13,8 +13,6 @@
     <title>Liga do Pulmão</title>
 </head>
 
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f69d0e0f8e7d4ef8841e3c04fca37f67"}'></script><!-- End Cloudflare Web Analytics -->
-
 <body>
     <header>
         <a href="#hero" onclick="mostrarSecao('hero'); return false;" class="logo">
@@ -35,7 +33,6 @@
             <ul>
                 <li><a href="#videos" onclick="mostrarSecao('videos'); return false;">Vídeos</a></li>
                 <li><a href="#sobre" id="sobre_nos_opcao_menu" onclick="mostrarSecao('sobre'); return false;">Sobre nós</a></li>
-                <!-- <li><a href="#faq">Perguntas Frequentes</a></li> -->
             </ul>
         </nav>
     </header>
@@ -109,32 +106,11 @@
             <p class="sobre_creditos">Site e vídeos desenvolvidos por Beatriz Figueiredo Monteiro, Caio Wesley Teixeira Lima, Maria Soraia Dias Alves, Miguel Elias Teixeira Brito e Paulo Bessa Pires.<br>Produto do Projeto Integrado de Extensão do curso de Sistemas e Mídias Digitais, 2026.</p>
         </section>
 
-        <!-- <section class="secao" id="faq">
-            <h2>Perguntas frequentes</h2>
-
-            <div class="faq_lista">
-                <details class="faq_item">
-                    <summary>Pergunta 1</summary>
-                    <p>Resposta 1</p>
-                </details>
-
-                <details class="faq_item">
-                    <summary>Pergunta 2</summary>
-                    <p>Resposta 2</p>
-                </details>
-
-                <details class="faq_item">
-                    <summary>Pergunta 3</summary>
-                    <p>Resposta 3</p>
-                </details>
-            </div>
-        </section>-->
-
     </main>
 
     <footer>
         <div class="footer_conteudo">
-            <a href="#hero" class="footer_logo">
+            <a href="#hero" onclick="mostrarSecao('hero'); return false;" class="footer_logo">
                 <img src="midias/logo_footer.png" alt="Liga do Pulmão da Fisioterapia - UFC: voltar ao início"
                     class="footer_logo_imagem">
             </a>
@@ -167,6 +143,9 @@
     </footer>
     <script src="videos.js"></script>
     <script src="script.js"></script>
+
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f69d0e0f8e7d4ef8841e3c04fca37f67"}'></script><!-- End Cloudflare Web Analytics -->
+
 </body>
 
 </html>

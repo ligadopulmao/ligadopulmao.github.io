@@ -211,6 +211,33 @@ if (playerVideo) {
         caixa.hidden = false;
     }
 
+    // botão "i" do cronômetro: abre e fecha a caixa de explicação.
+    // no celular não existe "passar o mouse", então o clique é o que garante que ela abra
+    const infoCronometro = document.querySelector('.cronometro_info');
+    const botaoInfo = document.getElementById('cronometro_info_botao');
+
+    function alternarInfo(abrir) {
+        infoCronometro.classList.toggle('aberto', abrir);
+        botaoInfo.setAttribute('aria-expanded', abrir);
+    }
+
+    botaoInfo.addEventListener('click', function () {
+        alternarInfo(!infoCronometro.classList.contains('aberto'));
+    });
+
+    // fecha ao tocar fora ou ao apertar Esc
+    document.addEventListener('click', function (evento) {
+        if (!evento.target.closest('.cronometro_info')) {
+            alternarInfo(false);
+        }
+    });
+
+    document.addEventListener('keydown', function (evento) {
+        if (evento.key === 'Escape') {
+            alternarInfo(false);
+        }
+    });
+
     // textos da caixa de orientações
     const ORIENTACOES = {
         exercicioComCronometro: 'Para realizar este exercício, primeiro assista ao vídeo com atenção e siga as instruções. Em seguida, se desejar, utilize o cronômetro para marcar o tempo.',
