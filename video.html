@@ -40,16 +40,19 @@
 
         <!-- três colunas no computador: orientações | vídeo | título, cronômetro e "a seguir" -->
         <div class="pagina_video_grade">
-            <section class="video_orientacoes" id="video_orientacoes" aria-labelledby="orientacoes_titulo">
-                <h2 id="orientacoes_titulo">Orientações</h2>
-                <div id="orientacoes_texto"></div>
-            </section>
+            <div class="video_esquerda">
+                <h1 id="video_titulo"></h1>
+                <p id="video_descricao"></p>
+
+                <section class="video_orientacoes" id="video_orientacoes" aria-labelledby="orientacoes_titulo">
+                    <h2 id="orientacoes_titulo">Orientações</h2>
+                    <div id="orientacoes_texto"></div>
+                </section>
+            </div>
 
             <div class="video_player" id="video_player"></div>
 
             <aside class="video_lateral" id="video_lateral">
-                <h1 id="video_titulo"></h1>
-                <p id="video_descricao"></p>
                 <div class="cronometro" id="cronometro" hidden>
                     <h2>Cronômetro</h2>
                     <div class="cronometro_info">
