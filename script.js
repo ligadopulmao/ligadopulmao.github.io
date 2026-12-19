@@ -244,7 +244,7 @@ if (playerVideo) {
         exercicioSemCronometro: 'Para realizar este exercício, primeiro assista ao vídeo com atenção e siga as instruções.',
         educativo: 'Este conteúdo foi preparado para ajudar você a compreender melhor o cuidado com a sua saúde respiratória.',
         comProximo: 'Ao concluir, siga para o próximo vídeo indicado em “A seguir”.',
-        ultimo: 'Não há mais vídeos após este. Clique em "Voltar para todos os vídeos" no topo da página para navegar pelos vídeos.',
+        ultimo: 'Não há mais vídeos após este. Clique em "Voltar para todos os vídeos" para navegar pelos vídeos.',
     };
 
     // o texto muda conforme o tipo do vídeo, se tem cronômetro e se existe um "a seguir"
